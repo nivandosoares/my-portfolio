@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import { Download } from "lucide-react"
+import css from "@/app/portfolio.module.css"
 import { education, introduction, personal, projects, work } from "@/lib/portfolio-data"
 
 export default function PdfButton() {
@@ -47,7 +47,8 @@ export default function PdfButton() {
       line("EXPERIENCE", 11, true)
       for (const entry of work) line(entry.title + ": " + entry.detail)
       y += 5
-      line(education)
+      line("EDUCATION", 11, true)
+      for (const qualification of education) line(qualification)
       pdf.save("nivando-soares-portfolio-brief.pdf")
     } catch {
       setError("PDF unavailable. You can still print this page.")
@@ -57,11 +58,11 @@ export default function PdfButton() {
   }
 
   return (
-    <div className="relative">
-      <button type="button" disabled={busy} onClick={download} className="inline-flex items-center gap-2 rounded-md border border-[#425b64] px-3 py-2 text-sm hover:border-[#9ae6ba] disabled:opacity-60">
-        <Download size={15} aria-hidden />{busy ? "Preparing PDF" : "PDF brief"}
+    <div>
+      <button type="button" disabled={busy} onClick={download} className={css.linkButton}>
+        {busy ? "Preparing PDF" : "PDF brief"}
       </button>
-      {error && <p role="status" className="absolute right-0 z-10 mt-2 w-48 rounded border border-[#425b64] bg-[#141f27] p-2 text-xs">{error}</p>}
+      {error && <p role="status" className={css.pdfError}>{error}</p>}
     </div>
   )
 }
