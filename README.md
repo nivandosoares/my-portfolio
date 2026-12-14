@@ -1,18 +1,18 @@
-# Portfólio de Nivando Soares
+# Nivando Soares | Portfolio
 
-Portfólio em Next.js com dados de projetos organizados em um arquivo TypeScript.
+A Next.js portfolio focused on Linux infrastructure, network reliability, and software I have shipped. The public portfolio is at [my-portfolio-dusky-beta-24.vercel.app](https://my-portfolio-dusky-beta-24.vercel.app/).
 
-**Arquivos principais**
+- [Portfolio facts and links](lib/portfolio-data.ts) drive the site and downloadable PDF brief.
+- [Home page](app/page.tsx) presents four selected projects and links to the full GitHub catalog.
+- [PDF brief](components/pdf-button.tsx) is generated locally in the visitor's browser. It separates experience from projects.
 
-- [lib/portfolio-data.ts](<lib/portfolio-data.ts>)
-- [package.json](<package.json>)
-- [app/](<app/>)
-
-## Desenvolvimento local
-
-Com Node.js e npm instalados, execute na raiz:
+## Develop and check
 
 ```sh
 npm ci
 npm run dev
+npm exec tsc -- --noEmit
+npm run build
 ```
+
+Use npm and the checked-in lockfile. For a production smoke check, run `npm start`, then verify the four project cards, navigation, LinkedIn link, and PDF download at desktop and mobile widths.
