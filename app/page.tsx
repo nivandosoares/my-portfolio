@@ -29,9 +29,6 @@ export default function Home() {
             {contents.map(({ id, label }) => (
               <li key={id}>
                 <a href={`#${id}`}>{label}</a>
-                {id === "projects" && (
-                  <ol>{projects.map((project) => <li key={project.id}><a href={`#${project.id}`}>{project.title}</a></li>)}</ol>
-                )}
               </li>
             ))}
           </ol>
