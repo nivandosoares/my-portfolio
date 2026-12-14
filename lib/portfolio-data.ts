@@ -83,4 +83,7 @@ export const work = [
   },
 ]
 
-export const education = "Technology Degree in Systems Analysis and Development, UNOPAR (2025)"
+export const education = [
+  "Postgraduate specialization (lato sensu) in Systems Architecture and Engineering, UniCesumar (in progress; expected June 2028)",
+  "Technology Degree in Systems Analysis and Development, UNOPAR (2025)",
+]
