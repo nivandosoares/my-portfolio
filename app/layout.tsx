@@ -5,9 +5,8 @@ import { Toaster } from "@/components/ui/toaster"
 import { ThemeProvider } from "@/components/theme-provider"
 
 export const metadata: Metadata = {
-  title: "Nivando Soares - Portfolio",
-  description: "Full Stack Developer Portfolio",
-    generator: 'v0.dev'
+  title: "Nivando Soares | Linux and Infrastructure",
+  description: "IT infrastructure, Linux, network reliability, and selected open-source projects by Nivando Soares.",
 }
 
 export default function RootLayout({
@@ -26,7 +25,3 @@ export default function RootLayout({
     </html>
   )
 }
-
-
-
-import './globals.css'
